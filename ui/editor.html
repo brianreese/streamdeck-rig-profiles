@@ -1263,6 +1263,10 @@
         }
 
         const nextBroken = new Map();
+        // Hoisted: the reply is block-scoped below, and reading it after the
+        // block threw a ReferenceError that left the page on "Saving…" and
+        // dropped any edit queued behind this save.
+        let warnings = saveWarnings;
 
         if (dirtyDraft) {
           // Modes first: a profile may reference one by id, and an id only
@@ -1298,11 +1302,12 @@
           } else {
             dirtyDraft = false;
             savedOnce = true;
+            warnings = reply.warnings ?? [];
           }
         }
 
         saving = false;
-        saveWarnings = reply?.warnings ?? [];
+        saveWarnings = warnings;
         saveErrors = problems;
         broken = nextBroken;
 
