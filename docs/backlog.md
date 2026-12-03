@@ -142,6 +142,21 @@ and nothing else currently does.
   Spans both repositories, so the decision is Brian's rather than either
   session's (`open`)
 
+- `[fr][external-trigger]` Let Playnite or any local script apply a rig profile
+  and read back the verified result. A request file goes in and a result file
+  comes out, under `streamdeck-rig-shared\`. Restricted profiles and stale
+  requests are refused. First caller is the Mario Kart before-start script.
+  Whether a game profile counts as a person in `active-profile.json` is left
+  to Brian there. [Spec 01](specs/01-external-profile-trigger.md) (`in review`)
+
+- `[bug][profile-mode-refs-dropped]` **Found 2026-12-03, not yet fixed.** A
+  profile's referenced Modes never run from a Rig Profile key.
+  `profileKey.js` passes `scenes: settings?.scenes`, but `saveProfiles` stores
+  Modes under `modes` and clears `scenes`. So after any save, `plan()` logs
+  *"references missing mode"* and skips them. `modeKey.js` is unaffected. It is
+  latent because no stored profile references a Mode yet. The fix is to pass
+  `modes: storedModes(settings)` (`open`)
+
 - `[chore][pinned-provider-list]` Two tests in `piBridge.test.js` enumerate every
   provider (`contextsOf`, `reportsStateOf`), so **every new provider breaks the
   suite until both are edited**. That is the pinning working as intended — it
